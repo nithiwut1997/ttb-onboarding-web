@@ -1,5 +1,6 @@
-import { styled, TextField, Typography } from "@mui/material";
+import { styled } from "@mui/material";
 import { NextPage } from "next";
+import { ApplicantForm } from "./forms";
 
 const OverFlowContainer = styled("div")({
   position: "absolute",
@@ -20,18 +21,10 @@ const BoxContainer = styled("div")({
 const FormContainer = styled("div")({
   display: "flex",
   flexDirection: "column",
-  alignItems: "center",
-  minWidth: 500,
   padding: "32px 24px",
   background: "#ffffff",
   boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.04)",
   borderRadius: 8,
-});
-
-const ApplicantFormContainer = styled("form")({
-  position: "relative",
-  display: "flex",
-  flexDirection: "column",
 });
 
 export const HomePage: NextPage = () => {
@@ -39,9 +32,7 @@ export const HomePage: NextPage = () => {
     <OverFlowContainer>
       <BoxContainer>
         <FormContainer>
-          <ApplicantFormContainer>
-            <Typography>ข้อมูลผู้ขอใช้บริการ</Typography>
-          </ApplicantFormContainer>
+          <ApplicantForm />
         </FormContainer>
       </BoxContainer>
     </OverFlowContainer>
