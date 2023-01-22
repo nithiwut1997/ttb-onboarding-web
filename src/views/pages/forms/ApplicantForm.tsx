@@ -35,7 +35,9 @@ export const ApplicantForm = observer(() => {
     validateOnChange: false,
     validateOnBlur: false,
 
-    onSubmit: async () => {},
+    onSubmit: async (value: any) => {
+      applicationStore.nextStep();
+    },
   });
 
   return (

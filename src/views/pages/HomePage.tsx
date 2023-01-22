@@ -1,5 +1,8 @@
+import { applicationStore } from "@/stores/applicationStore";
 import { styled } from "@mui/material";
+import { observer } from "mobx-react";
 import { NextPage } from "next";
+import { useEffect } from "react";
 import { ApplicantForm } from "./forms";
 
 const OverFlowContainer = styled("div")({
@@ -27,14 +30,25 @@ const FormContainer = styled("div")({
   borderRadius: 8,
 });
 
-export const HomePage: NextPage = () => {
+export const HomePage: NextPage = observer(() => {
+  const renderForm = () => {
+    switch (applicationStore.currentStep) {
+      case 0:
+        return <ApplicantForm />;
+      case 1:
+        return <div>1</div>;
+      case 2:
+        return <div>2</div>;
+      default:
+        return <ApplicantForm />;
+    }
+  };
+
   return (
     <OverFlowContainer>
       <BoxContainer>
-        <FormContainer>
-          <ApplicantForm />
-        </FormContainer>
+        <FormContainer>{renderForm()}</FormContainer>
       </BoxContainer>
     </OverFlowContainer>
   );
-};
+});
