@@ -24,10 +24,21 @@ export const NDIDForm = observer(() => {
     validateOnBlur: false,
 
     onSubmit: async (value: any) => {
-      console.log(value);
+      const base64OfImage = await convertToBase64(value.image);
+      console.log(base64OfImage);
       applicationStore.nextStep();
     },
   });
+
+  const convertToBase64 = (file: File) => {
+    return new Promise((resolve) => {
+      const fileReader = new FileReader();
+      fileReader.readAsDataURL(file);
+      fileReader.onload = () => {
+        resolve(fileReader.result);
+      };
+    });
+  };
 
   const handleImageChange = (image: Blob) => {
     formik.setFieldValue("image", image);
