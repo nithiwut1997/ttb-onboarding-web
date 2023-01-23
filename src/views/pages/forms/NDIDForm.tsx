@@ -1,0 +1,50 @@
+import { applicationStore } from "@/stores/applicationStore";
+import { AppButton, ImageUploader } from "@/views/components";
+import { styled, Typography } from "@mui/material";
+import { useFormik } from "formik";
+import { observer } from "mobx-react";
+import * as Yup from "yup";
+
+const NDIDFormContainer = styled("form")({
+  position: "relative",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+});
+
+const NDIDFormSchema = Yup.object().shape({
+  image: Yup.mixed().required("กรุณาเลือกรูปภาพ"),
+});
+
+export const NDIDForm = observer(() => {
+  const formik = useFormik<any>({
+    initialValues: { image: null as unknown as Blob },
+    validationSchema: NDIDFormSchema,
+    validateOnChange: false,
+    validateOnBlur: false,
+
+    onSubmit: async (value: any) => {
+      console.log(value);
+      applicationStore.nextStep();
+    },
+  });
+
+  const handleImageChange = (image: Blob) => {
+    formik.setFieldValue("image", image);
+  };
+
+  return (
+    <NDIDFormContainer onSubmit={formik.handleSubmit} noValidate>
+      <Typography variant="subtitle1">ยืนยันตัวตน (NDID)</Typography>
+      <ImageUploader
+        onChange={handleImageChange}
+        helperText={
+          formik.errors.image || (formik.status && formik.status.image)
+        }
+      />
+      <AppButton type="submit" color="primary" variant="contained">
+        ยืนยัน
+      </AppButton>
+    </NDIDFormContainer>
+  );
+});
