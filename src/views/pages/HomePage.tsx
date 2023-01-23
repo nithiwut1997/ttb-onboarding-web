@@ -2,8 +2,8 @@ import { applicationStore } from "@/stores/applicationStore";
 import { styled } from "@mui/material";
 import { observer } from "mobx-react";
 import { NextPage } from "next";
-import { useEffect } from "react";
 import { ApplicantForm, NDIDForm } from "./forms";
+import { ResultPage } from "./ResultPage";
 
 const OverFlowContainer = styled("div")({
   position: "absolute",
@@ -38,7 +38,7 @@ export const HomePage: NextPage = observer(() => {
       case 1:
         return <NDIDForm />;
       case 2:
-        return <div>2</div>;
+        return <ResultPage />;
       default:
         return <ApplicantForm />;
     }

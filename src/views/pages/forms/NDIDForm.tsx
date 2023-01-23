@@ -25,7 +25,7 @@ export const NDIDForm = observer(() => {
 
     onSubmit: async (value: any) => {
       const base64OfImage = await convertToBase64(value.image);
-      console.log(base64OfImage);
+      applicationStore.setBase64OfImage(base64OfImage);
       applicationStore.nextStep();
     },
   });

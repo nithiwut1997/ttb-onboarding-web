@@ -19,6 +19,9 @@ export class ApplicationStore {
   applicant: Applicant = initialApplicant;
 
   @observable
+  base64OfImage: any;
+
+  @observable
   currentStep = 0;
 
   constructor() {
@@ -37,6 +40,11 @@ export class ApplicationStore {
     if (this.currentStep > 0) {
       this.currentStep--;
     }
+  };
+
+  @action
+  setBase64OfImage = (base64OfImage: any) => {
+    this.base64OfImage = base64OfImage;
   };
 }
 
