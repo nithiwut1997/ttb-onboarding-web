@@ -29,6 +29,11 @@ export class ApplicationStore {
   }
 
   @action
+  setApplicant = (data: Partial<Applicant>) => {
+    this.applicant = { ...this.applicant, ...data };
+  };
+
+  @action
   nextStep = () => {
     if (this.currentStep < this.totalStep - 1) {
       this.currentStep++;

@@ -1,5 +1,5 @@
 import { applicationStore } from "@/stores/applicationStore";
-import { AppButton, ImageUploader } from "@/views/components";
+import { AppButton, ImageUploader, TextButton } from "@/views/components";
 import { styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import { observer } from "mobx-react";
@@ -9,7 +9,13 @@ const NDIDFormContainer = styled("form")({
   position: "relative",
   display: "flex",
   flexDirection: "column",
-  alignItems: "center",
+});
+
+const ButtonContainer = styled("div")({
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "baseline",
+  marginTop: 24,
 });
 
 const NDIDFormSchema = Yup.object().shape({
@@ -46,16 +52,23 @@ export const NDIDForm = observer(() => {
 
   return (
     <NDIDFormContainer onSubmit={formik.handleSubmit} noValidate>
-      <Typography variant="subtitle1">ยืนยันตัวตน (NDID)</Typography>
+      <Typography variant="subtitle1" align="center">
+        ยืนยันตัวตน (NDID)
+      </Typography>
       <ImageUploader
         onChange={handleImageChange}
         helperText={
           formik.errors.image || (formik.status && formik.status.image)
         }
       />
-      <AppButton type="submit" color="primary" variant="contained">
-        ยืนยัน
-      </AppButton>
+      <ButtonContainer>
+        <TextButton onClick={applicationStore.previousStep}>
+          ย้อนกลับ
+        </TextButton>
+        <AppButton type="submit" color="primary" variant="contained">
+          ยืนยัน
+        </AppButton>
+      </ButtonContainer>
     </NDIDFormContainer>
   );
 });
