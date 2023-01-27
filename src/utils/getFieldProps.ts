@@ -1,4 +1,3 @@
-import { useFormik } from "formik";
 import _ from "lodash";
 
 export const getFieldProps = (formik: any, name: string, initialValue = "") => {

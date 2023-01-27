@@ -3,9 +3,11 @@ import { styled, Typography } from "@mui/material";
 import { observer } from "mobx-react";
 
 const ResultPageContainer = styled("div")({
+  position: "relative",
   display: "flex",
   flexDirection: "column",
   minWidth: 500,
+  overflow: "auto",
 });
 
 const ImageContainer = styled("div")({
