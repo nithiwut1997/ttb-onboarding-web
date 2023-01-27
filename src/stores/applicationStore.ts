@@ -1,5 +1,5 @@
 import { Applicant } from "@/models/applicant";
-import { action, makeObservable, observable } from "mobx";
+import { action, computed, makeObservable, observable } from "mobx";
 
 const initialApplicant: Applicant = {
   idNumber: "",
@@ -51,6 +51,14 @@ export class ApplicationStore {
   setBase64OfImage = (base64OfImage: any) => {
     this.base64OfImage = base64OfImage;
   };
+
+  @computed
+  get completeForm() {
+    return {
+      ...this.applicant,
+      imageUrl: this.base64OfImage,
+    };
+  }
 }
 
 export const applicationStore = new ApplicationStore();
