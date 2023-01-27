@@ -1,8 +1,16 @@
+import {
+  alphabetEnRegex,
+  alphabetThRegex,
+  emailRegex,
+  idNumberRegex,
+  mobileNoRegex,
+} from "@/constants/regex";
 import { Applicant } from "@/models/applicant";
 import { applicationStore } from "@/stores/applicationStore";
 import { getFieldProps } from "@/utils/getFieldProps";
 import { AppButton, AppTextField } from "@/views/components";
 import { Grid, styled, Typography } from "@mui/material";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useFormik } from "formik";
 import { observer } from "mobx-react";
 import * as Yup from "yup";
@@ -11,17 +19,41 @@ const ApplicantFormContainer = styled("form")({
   position: "relative",
   display: "flex",
   flexDirection: "column",
+  overflow: "auto",
+});
+
+const ButtonContainer = styled("div")({
+  display: "flex",
+  justifyContent: "flex-end",
+  alignItems: "baseline",
+  marginTop: 24,
+  marginBottom: 8,
 });
 
 const applicantFormSchema = Yup.object().shape({
-  idNumber: Yup.string(),
-  firstNameEn: Yup.string(),
-  lastNameEn: Yup.string(),
-  firstNameTh: Yup.string(),
-  lastNameTh: Yup.string(),
-  birthDate: Yup.string(),
-  mobileNo: Yup.string(),
-  email: Yup.string(),
+  idNumber: Yup.string()
+    .matches(idNumberRegex, "รูปแบบหมายเลขบัตรประชาชนไม่ถูกต้อง")
+    .required("กรุณากรอกหมายเลขบัตรประชาชน"),
+  firstNameEn: Yup.string()
+    .matches(alphabetEnRegex, "กรุณากรอกเป็นภาษาอังกฤษเท่านั้น")
+    .required("กรุณากรอกชื่อภาษาอังกฤษ"),
+  lastNameEn: Yup.string()
+    .matches(alphabetEnRegex, "กรุณากรอกเป็นภาษาอังกฤษเท่านั้น")
+    .required("กรุณากรอกนามสกุลภาษาอังกฤษ"),
+  firstNameTh: Yup.string()
+    .matches(alphabetThRegex, "กรุณากรอกเป็นภาษาไทยเท่านั้น")
+    .required("กรุณากรอกชื่อภาษาไทย"),
+  lastNameTh: Yup.string()
+    .matches(alphabetThRegex, "กรุณากรอกเป็นภาษาไทยเท่านั้น")
+    .required("กรุณากรอกนามสกุลภาษาไทย"),
+  birthDate: Yup.string().required("กรุณาเลือกวันเกิด"),
+  mobileNo: Yup.string()
+    .matches(mobileNoRegex, "รูปแบบหมายเลขโทรศัพท์มือถือไม่ถูกต้อง")
+    .required("กรุณากรอกหมายเลขโทรศัพท์มือถือ"),
+  email: Yup.string()
+    .matches(emailRegex, "รูปแบบอีเมลไม่ถูกต้อง")
+    .email("รูปแบบอีเมลไม่ถูกต้อง")
+    .required("กรุณากรอกอีเมล"),
 });
 
 const GridContainer = styled(Grid)({});
@@ -46,6 +78,7 @@ export const ApplicantForm = observer(() => {
       <AppTextField
         {...getFieldProps(formik, "idNumber")}
         label="เลขบัตรประชาชน"
+        inputProps={{ maxLength: 13 }}
       />
       <GridContainer container spacing={2}>
         <GridItem item xs={6}>
@@ -85,9 +118,16 @@ export const ApplicantForm = observer(() => {
         label="หมายเลขโทรศัพท์มือถือ"
       />
       <AppTextField {...getFieldProps(formik, "email")} label="อีเมล" />
-      <AppButton type="submit" color="primary" variant="contained">
-        ถัดไป
-      </AppButton>
+      <ButtonContainer>
+        <AppButton
+          type="submit"
+          color="primary"
+          variant="contained"
+          endIcon={<ArrowForwardIcon />}
+        >
+          ถัดไป
+        </AppButton>
+      </ButtonContainer>
     </ApplicantFormContainer>
   );
 });

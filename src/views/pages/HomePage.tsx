@@ -28,6 +28,7 @@ const FormContainer = styled("div")({
   background: "#ffffff",
   boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.04)",
   borderRadius: 8,
+  height: "80%",
 });
 
 export const HomePage: NextPage = observer(() => {
