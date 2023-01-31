@@ -4,6 +4,7 @@ import { styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import { observer } from "mobx-react";
 import * as Yup from "yup";
+import { submitOnboardingFormService } from "@/services/submitOnboardingFormService";
 
 const NDIDFormContainer = styled("form")({
   position: "relative",
@@ -30,9 +31,16 @@ export const NDIDForm = observer(() => {
     validateOnBlur: false,
 
     onSubmit: async (value: any) => {
-      const base64OfImage = await convertToBase64(value.image);
-      applicationStore.setBase64OfImage(base64OfImage);
-      applicationStore.nextStep();
+      try {
+        const base64OfImage = await convertToBase64(value.image);
+        applicationStore.setBase64OfImage(base64OfImage);
+
+        await submitOnboardingFormService.submit(applicationStore.completeForm);
+        applicationStore.resetApplication();
+        applicationStore.nextStep();
+      } catch (error) {
+        console.log(error);
+      }
     },
   });
 

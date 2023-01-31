@@ -1,5 +1,5 @@
 import { Applicant } from "./applicant";
 
 export type Application = {
-  imageUrl: string;
+  imageEncoded: string;
 } & Applicant;

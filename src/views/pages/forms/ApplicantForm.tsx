@@ -69,6 +69,7 @@ export const ApplicantForm = observer(() => {
 
     onSubmit: async (value: Applicant) => {
       applicationStore.setApplicant(value);
+      applicationStore.setIdNumber(value.idNumber);
       applicationStore.nextStep();
     },
   });

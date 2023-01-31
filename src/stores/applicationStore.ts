@@ -19,6 +19,9 @@ export class ApplicationStore {
   applicant: Applicant = initialApplicant;
 
   @observable
+  idNumber: string = "";
+
+  @observable
   base64OfImage: any;
 
   @observable
@@ -48,6 +51,11 @@ export class ApplicationStore {
   };
 
   @action
+  setIdNumber = (idNumber: string) => {
+    this.idNumber = idNumber;
+  };
+
+  @action
   setBase64OfImage = (base64OfImage: any) => {
     this.base64OfImage = base64OfImage;
   };
@@ -56,9 +64,15 @@ export class ApplicationStore {
   get completeForm() {
     return {
       ...this.applicant,
-      imageUrl: this.base64OfImage,
+      imageEncoded: this.base64OfImage,
     };
   }
+
+  @action
+  resetApplication = () => {
+    this.applicant = { ...initialApplicant };
+    this.base64OfImage = "";
+  };
 }
 
 export const applicationStore = new ApplicationStore();
