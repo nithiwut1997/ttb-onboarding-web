@@ -73,6 +73,12 @@ export class ApplicationStore {
     this.applicant = { ...initialApplicant };
     this.base64OfImage = "";
   };
+
+  @action
+  toFirstStep = () => {
+    this.resetApplication();
+    this.currentStep = 0;
+  };
 }
 
 export const applicationStore = new ApplicationStore();

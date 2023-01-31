@@ -31,7 +31,7 @@ const StyledImage = styled("img")({
 export const ResultPage = observer(() => {
   const { applicant } = applicationStore;
 
-  const handleClick = async () => {
+  const handleSubmit = async () => {
     try {
       const applicationResponse = await getOnboardingApplicationService.get(
         applicationStore.idNumber
@@ -41,6 +41,10 @@ export const ResultPage = observer(() => {
     } catch (error) {
       console.log(error);
     }
+  };
+
+  const handleBack = () => {
+    applicationStore.toFirstStep();
   };
 
   return (
@@ -74,8 +78,12 @@ export const ResultPage = observer(() => {
       <br />
       <Typography variant="body1">อีเมล: {applicant.email}</Typography>
       <ButtonContainer>
-        <AppButton color="primary" variant="contained" onClick={handleClick}>
+        <AppButton color="primary" variant="contained" onClick={handleSubmit}>
           แสดงข้อมูล
+        </AppButton>
+        <br />
+        <AppButton color="primary" variant="outlined" onClick={handleBack}>
+          กลับหน้าหลัก
         </AppButton>
       </ButtonContainer>
     </ResultPageContainer>
