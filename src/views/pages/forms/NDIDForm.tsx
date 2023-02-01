@@ -1,10 +1,16 @@
 import { applicationStore } from "@/stores/applicationStore";
-import { AppButton, ImageUploader, TextButton } from "@/views/components";
-import { styled, Typography } from "@mui/material";
+import {
+  AlertError,
+  AppButton,
+  ImageUploader,
+  TextButton,
+} from "@/views/components";
+import { Alert, AlertTitle, styled, Typography } from "@mui/material";
 import { useFormik } from "formik";
 import { observer } from "mobx-react";
 import * as Yup from "yup";
 import { submitOnboardingFormService } from "@/services/submitOnboardingFormService";
+import { SyntheticEvent, useState } from "react";
 
 const NDIDFormContainer = styled("form")({
   position: "relative",
@@ -24,6 +30,9 @@ const NDIDFormSchema = Yup.object().shape({
 });
 
 export const NDIDForm = observer(() => {
+  const [openSnackBar, setOpenSnackBar] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   const formik = useFormik<any>({
     initialValues: { image: null as unknown as Blob },
     validationSchema: NDIDFormSchema,
@@ -40,6 +49,8 @@ export const NDIDForm = observer(() => {
         applicationStore.nextStep();
       } catch (error) {
         console.log(error);
+        setErrorMessage("Something went wrong!");
+        setOpenSnackBar(true);
       }
     },
   });
@@ -56,6 +67,14 @@ export const NDIDForm = observer(() => {
 
   const handleImageChange = (image: Blob) => {
     formik.setFieldValue("image", image);
+  };
+
+  const handleCloseSnackBar = (event?: SyntheticEvent, reason?: string) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setOpenSnackBar(false);
   };
 
   return (
@@ -77,6 +96,14 @@ export const NDIDForm = observer(() => {
           ยืนยัน
         </AppButton>
       </ButtonContainer>
+
+      <AlertError
+        open={openSnackBar}
+        autoHideDuration={4000}
+        onClose={handleCloseSnackBar}
+      >
+        {errorMessage}
+      </AlertError>
     </NDIDFormContainer>
   );
 });
