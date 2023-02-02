@@ -2,7 +2,8 @@ import { getOnboardingApplicationService } from "@/services/getOnboardingApplica
 import { applicationStore } from "@/stores/applicationStore";
 import { styled, Typography } from "@mui/material";
 import { observer } from "mobx-react";
-import { AppButton } from "../components";
+import { SyntheticEvent, useState } from "react";
+import { AlertError, AppButton } from "../components";
 
 const ResultPageContainer = styled("div")({
   position: "relative",
@@ -30,6 +31,8 @@ const StyledImage = styled("img")({
 
 export const ResultPage = observer(() => {
   const { applicant } = applicationStore;
+  const [openSnackBar, setOpenSnackBar] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async () => {
     try {
@@ -40,11 +43,21 @@ export const ResultPage = observer(() => {
       applicationStore.setBase64OfImage(applicationResponse.imageEncoded);
     } catch (error) {
       console.log(error);
+      setErrorMessage("Something went wrong!");
+      setOpenSnackBar(true);
     }
   };
 
   const handleBack = () => {
     applicationStore.toFirstStep();
+  };
+
+  const handleCloseSnackBar = (event?: SyntheticEvent, reason?: string) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setOpenSnackBar(false);
   };
 
   return (
@@ -86,6 +99,14 @@ export const ResultPage = observer(() => {
           กลับหน้าหลัก
         </AppButton>
       </ButtonContainer>
+
+      <AlertError
+        open={openSnackBar}
+        autoHideDuration={4000}
+        onClose={handleCloseSnackBar}
+      >
+        {errorMessage}
+      </AlertError>
     </ResultPageContainer>
   );
 });

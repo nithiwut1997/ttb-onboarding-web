@@ -30,7 +30,7 @@ const NDIDFormSchema = Yup.object().shape({
 });
 
 export const NDIDForm = observer(() => {
-  const [openSnackBar, setOpenSnackBar] = useState<boolean>(false);
+  const [openSnackBar, setOpenSnackBar] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   const formik = useFormik<any>({
